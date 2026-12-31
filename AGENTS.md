@@ -36,7 +36,11 @@ Claude. People and coding agents follow the same rules.
 ## Checks
 
 ```sh
-python -m pytest                                  # decisions and rules
+python build.py                                   # the package that all other checks use
+python -m pytest                                  # decisions, rules, completeness
+python -m pytest -m installer                     # install scripts, each condition missing once
+python -m pytest -m clean                         # good way and each fault; also with --system ubuntu
+python -m pytest -m claude                        # guided by a real Claude, only with a subscription (D-017)
+python -m pytest -m live                          # the maintainer's test account, only with .env (D-202, D-203)
+ruff check . && ruff format --check . && mypy
 ```
-
-The checks for the installer come with its code. The osTicket installer shows how they will look.

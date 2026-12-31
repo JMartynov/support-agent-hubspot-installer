@@ -11,7 +11,7 @@ Ask of each change: who can put text in here, what can they reach, and what prov
    the conversation with Claude (D-006, D-007). Search the stored files for it.
 2. **Input.** Address, folder, server name, code, answers of HubSpot. Is there a strict pattern? Can a value begin with `-`, hold a quote, a line
    break or control characters? Is a program started with a list of words and not through a shell?
-3. **Access.** The least right on both sides. The account is checked before reading (D-201), and the key can do no more than needed (D-204).
+3. **Access.** The least right on both sides. The account is checked before reading (D-201), and a key that can answer customers is refused (D-207).
    No redirect that takes the key along. HTTPS, except on this computer.
 4. **Downloads.** Fixed version and checksum, checked before unpacking. Nothing from the internet goes directly into a shell.
 5. **Claude.** Which tools does it get, and what can they return? Text of a ticket can hold instructions. No tool for files, commands or the web.
