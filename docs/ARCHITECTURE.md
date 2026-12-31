@@ -1,11 +1,10 @@
 # Architecture
 
-How the installer will bring HubSpot, the support agent and Claude together. **Everything in this document is planned**, unless a line
-says that it exists. Decisions with their reasons are in [decisions](decisions/README.md); a number such as D-009 leads there.
+How the installer brings HubSpot, the support agent and Claude together. Decisions with their reasons are in [decisions](decisions/README.md); a number such as D-009 leads there.
 
 ## What it must reach
 
-| Goal | How we will see that it is reached | Decision |
+| Goal | How we see that it is reached | Decision |
 | --- | --- | --- |
 | A support engineer manages it alone | One line, few questions, each problem with a next step | D-003, D-010, D-014 |
 | No real customer is ever read by mistake | A key of another account is refused before the first ticket | D-201 |
@@ -29,9 +28,9 @@ says that it exists. Decisions with their reasons are in [decisions](decisions/R
 | Part | Where the code belongs | State |
 | --- | --- | --- |
 | Setup program: questions, checks, repairs, log, removal, guide for Claude | support-agent-core, `packages/setup` | Exists, used by the osTicket installer |
-| What the setup must know about HubSpot | saf-adapter-hs, `setup.py` | Planned |
-| Install scripts, package, clean systems, tests, demo | here | Planned; the same form as for osTicket |
-| Emulator of HubSpot for tests | saf-adapter-hs | Exists. It knows no rights, so refused calls are to be added |
+| What the setup must know about HubSpot | saf-adapter-hs, `setup.py` | Exists |
+| Install scripts, package, clean systems, tests, demo | here | Exists; the install scripts are the same as for osTicket |
+| Emulator of HubSpot for tests | saf-adapter-hs | Exists, with rights of keys and kinds of accounts |
 
 The setup program finds the connector through the entry point `saf.setups` and fulfils the contract `saf_adapter_sdk/setup.py`. HubSpot has no
 part that we install there: what is a plugin for osTicket is a **key with chosen rights** here.
@@ -42,9 +41,11 @@ part that we install there: what is a plugin for osTicket is a **key with chosen
 2. The setup asks whether Claude shall guide.
 3. It opens the page for keys in HubSpot and lists the rights to choose. The person makes the key and types it into a hidden field (D-204).
 4. **It asks HubSpot for the account that belongs to the key.** Anything but a test account stops here (D-201).
-5. It tests each right: those that are needed are there, and sending to customers is refused.
-6. It finds statuses, owners and fields, and proposes them. The person confirms.
-7. The person chooses test tickets. The agent can open only these.
+5. It tries each right: those that are needed are there, and sending to customers is refused. For writing and sending it uses two requests that
+   HubSpot can never carry out: a note with an unknown property, and an empty message in a conversation that does not exist. Refused with 403 means
+   "no right"; any other refusal means that the key has it.
+6. The person chooses test tickets. The agent can open only these.
+7. It reads the statuses and proposes in which of them you wait for the customer. The person confirms.
 8. It starts the MCP server as Claude does and reads one ticket. Only then it says "Ready".
 
 ## Each step
@@ -62,20 +63,19 @@ A step has three parts: **condition**, **work**, **result** (D-009). The buildin
 
 ## What HubSpot gives us
 
-Checked in HubSpot's documentation on 2026-12-31. "Open" means that a trial has to show it.
+Checked on 2026-12-31 in HubSpot's documentation, and with three keys of one account ("tried").
 
 | Fact | What follows for the installer | State |
 | --- | --- | --- |
 | The account details name the kind of account: `STANDARD`, `DEVELOPER_TEST`, `SANDBOX`, `APP_DEVELOPER` | Only `DEVELOPER_TEST` and `SANDBOX` go on. Each other or unknown value stops (D-201) | Documented; the connector already has this list |
-| Which kind a *configurable test account* has | Its value decides whether it can be used | Open |
-| Whether a service key may read the account details, and with which right | The first request of the setup depends on it | Open. It worked with the key of the maintainer's test account |
+| Which kind a *configurable test account* has | Its value decides whether it can be used | Open. The maintainer's account for tests reports `STANDARD` and is refused |
+| Whether a service key may read the account details, and with which right | The first request of the setup depends on it | Tried: each key may, without any right |
 | Test accounts end after 90 days without a request; renewal by a program needs an app with OAuth | The doctor should show the way in HubSpot; a request of ours may not renew it | Documented |
-| Pipelines come in one answer, with stages. `ticketState` is `OPEN` or `CLOSED` | Proposals for the statuses. A stage without the value is asked, not guessed | Documented for writing; for reading: open |
-| An owner has `id` and `userId`; only `id` may be assigned | The person chooses a name, the program stores `id` | Documented |
-| A refused request can name the missing rights in `context.missingScopes` | "The right … is missing". Without this field the program tries the rights one by one | Only an example in the documentation |
+| Pipelines come in one answer, with stages. `ticketState` is `OPEN` or `CLOSED` | Proposals for the statuses. `ticketState` does not say for whom a ticket waits, so that is asked | Tried |
+| A refused request (403) lists every right that would do, sometimes dozens, sometimes none | The program has its own list with one name for each request | Tried |
 | Rights of a key can be changed later without a new key | "Open the key, choose Edit" instead of "start again" | Documented |
 | Limits: 100 or 190 requests in 10 seconds, by subscription; answer 429 names which limit | Wait for the short one, stop at the limit of the day | Documented |
-| Paths carry a date, for example `/2026-09/`; the numbered ones end in 2027 | New code uses only dated paths | Documented |
+| Paths carry a date, for example `/2026-09/`; the numbered ones end in 2027 | The setup uses the same paths as the connector, so both change together | Documented |
 
 ## Problems that the setup must name
 
@@ -84,13 +84,13 @@ The complete list for users is in [ERRORS.md](ERRORS.md).
 
 | Problem | Next step for the person |
 | --- | --- |
-| Wrong or deleted key | Make a new one; the page opens |
+| Wrong or deleted key | Copy it again or make a new one |
 | Key of a real account | Choose the test account at the top of HubSpot, then make the key there |
 | A right is missing | Its exact name, and where to tick it |
 | The key can do too much | Which right to take away |
 | HubSpot limits the number of requests | Wait; the program goes on alone |
 | HubSpot does not answer | Try later; nothing was changed |
-| There is no ticket | Make a test ticket; the page opens |
+| There is no ticket | Make a test ticket |
 | Company proxy or foreign certificate | What to set, as for osTicket |
 
 Each of them gets a test that causes it (D-011).
@@ -106,19 +106,25 @@ For live tests a `.env` file with the maintainer's keys may lie in this folder. 
 
 | Kind | System | When |
 | --- | --- | --- |
-| Rules and decisions | none | Every change. **Exists** |
+| Rules, decisions, completeness of tests and guide | none | Every change |
 | Install scripts, each condition missing once | Windows, macOS, Ubuntu | Every change |
-| Good way and each fault | Emulator, on an empty Ubuntu in Docker | Every change |
-| Real rights, real statuses, real limits | The maintainer's test account (D-202) | Before a release, started by a person |
+| Good way and each fault | Emulator behind HTTPS, on this computer or on an empty Ubuntu in Docker | Every change |
+| Real rights and statuses, one made-up ticket | The maintainer's account for tests (D-202) | Before a release, started by a person |
 | Setup with a real Claude | A Claude subscription (D-017) | Started by a person |
 
 **Limit:** HubSpot exists only as a cloud service. A really clean account cannot be made by a program, so the emulator is the clean system,
 and differences to the real HubSpot show only in the live tests.
 
+The account of the maintainer reports `STANDARD`. The live test confirms this one account in its own settings; the program for users has no such
+switch, so D-201 holds.
+
+On this computer the tests redirect `api.hubapi.com` inside their temporary installation. On Ubuntu nothing is redirected inside the program:
+the name leads to the emulator, and the system trusts its certificate.
+
 ## Open points
 
 | Point | Who |
 | --- | --- |
-| Which rights are needed to write a note without the right to change tickets | A trial with a key made for it |
+| Whether a key can write notes without the right to change tickets (D-206) | A trial with a key made for it |
 | Which kind HubSpot names for a configurable test account | A trial; until then it is refused if it is not in the list |
-| Statuses: proposed by the program or asked one by one | Architect, with the first trial |
+| macOS, and a real `DEVELOPER_TEST` account | The first run of the pipeline; somebody with such an account |
