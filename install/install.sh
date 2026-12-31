@@ -177,5 +177,5 @@ step packages "All packages are installed and fit together" "$NET"
 step start "The program starts" "Send the log to the person who gave you this package."
 "$UV" cache clean --quiet >>"$LOG" 2>&1
 say "" "Installed: $START"
-if [ "$mode" = --no-setup ]; then say "Next: $(shown "$START") setup"; exit 0; fi
-exec "$START" setup
+if [ "$mode" = --no-setup ]; then say "Next: $(shown "$START") setup --helpdesk @HELPDESK@"; exit 0; fi
+exec "$START" setup --helpdesk @HELPDESK@

@@ -1,10 +1,11 @@
 # What goes into the package. The commits were tested together; change them on purpose.
 version = "0.1.0"
 python = "3.13"
+helpdesk = "hubspot"
 
 [projects]
-support-agent-core = "15b7886e38947716213089bfe5a4fbe3bc3f4e2f"
-saf-adapter-hs = "43bf53e"
+support-agent-core = "cd622eb1d123d2e54c1a644df8dcaf43691e09a4"
+saf-adapter-hs = "d5d2a638ab9d3ca1a2c8b1c1aadd912163390691"
 
 [uv]
 version = "0.14.0"

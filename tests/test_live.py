@@ -23,13 +23,20 @@ def test_the_way_on_the_real_hubspot(package: Path, tmp_path: Path) -> None:
     place = Here(tmp_path / "place", package)
     try:
         place.install()
+        # Everything lies in the folder that is removed at the end, also the file with the key.
+        words = [str(place.python), str(HERE / "live.py"), str(ENV), str(place.folder)]
         done = subprocess.run(
-            [str(place.python), str(HERE / "live.py"), str(ENV), str(tmp_path)],
-            env=place.environment(), capture_output=True,
-            encoding="utf-8", timeout=280, check=False,
-        )  # fmt: skip
-        assert done.returncode == 0, "live.py stopped; its text is not shown, it could hold a key"
-        found = json.loads(done.stdout.splitlines()[-1])
+            words,
+            env=place.environment(),
+            capture_output=True,
+            encoding="utf-8",
+            timeout=280,
+            check=False,
+        )
+        lines = done.stdout.splitlines()  # never in an "assert": it could hold a key
+        found = json.loads(lines[-1]) if lines else {"stopped": "no output"}
+        if "stopped" in found:
+            pytest.fail(f"live.py stopped: {found['stopped']}", pytrace=False)
     finally:
         place.remove()
 

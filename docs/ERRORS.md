@@ -62,7 +62,7 @@ why it happens, and how to solve it. Search it for the words that you see.
 | **This key belongs to an account for app developers** | Such an account has no tickets | Make a test account inside it, and the key there |
 | **HubSpot does not name the kind of account** | It is a kind that this program does not know. It does not guess | Use a test account, and [report it](#6-reporting-an-error) |
 | **The key lacks these rights: …** | Boxes were not ticked | Open the key in HubSpot, choose *Edit*, tick them, save. The key stays the same |
-| **This key can write to customers** | *conversations.write* is ticked. The agent must not have it | Open the key, choose *Edit*, take it away |
+| **This key can write to customers** | *conversations.write* is ticked. A new key with this right is not stored. The agent must not have it | Open the key, choose *Edit*, take it away |
 
 **Why does the key need the right to change tickets?** HubSpot wants it for writing notes, and we know no smaller one. The agent has no tool for
 changing a ticket. The setup shows this as a warning (**The key could change tickets**).
@@ -77,9 +77,12 @@ changing a ticket. The setup shows this as a warning (**The key could change tic
 | **The certificate of the connection is not trusted by this computer** | Your company reads HTTPS traffic | Ask your IT for the file of its authority, and name it when the setup asks. **Do not** switch the check off |
 | **The answer does not come from HubSpot** | A filter in your network answers instead, often with a page "blocked" | Ask your IT to allow `api.hubapi.com` |
 | **HubSpot reports an internal error** | A fault there | Look at [HubSpot's status page](https://status.hubspot.com), try later. Nothing was changed |
+| **HubSpot refuses a request for a reason that this program does not know** | For example, the account is blocked. The number and the word at the end come from HubSpot | Look whether you can open the account in HubSpot, wait a minute, try again. If it stays, [report it](#6-reporting-an-error) with this reason |
 | **HubSpot asks to wait: too many requests in ten seconds** | Another program uses the same account. The setup has already waited once | Wait a minute |
 | **HubSpot accepts no more requests today** | The limit of the account for one day is reached | Try tomorrow. Find out which program uses it up |
 | **This key belongs to another HubSpot account than before** | The key was exchanged. No ticket was read | If it is right, `support-agent setup` |
+| **Your rules may come from another account** (a warning in the setup) | The key belongs to another account than before, or the old settings are gone. Your rules stay | Check the statuses in `policy.yaml`, or delete the file and run the setup again |
+| **This file cannot be read, or holds no certificate as text** | The file of the authority is in the binary form | Export it again as "Base-64 encoded"; it begins with `-----BEGIN CERTIFICATE-----` |
 | **The key is not on this computer any more** | It was deleted in the password store, or you are another user | `doctor --fix`, then type it again. HubSpot shows it at any time |
 | **the helpdesk is not connected; nothing was stored** | You stopped before it worked | Solve the point marked with X, then `support-agent setup` |
 | **the account cannot be read**, **the tickets cannot be read** or **the statuses cannot be read** (nothing was stored) | HubSpot stopped answering in the middle | The point marked with X says why. Then `support-agent setup` |
@@ -94,6 +97,8 @@ changing a ticket. The setup shows this as a warning (**The key could change tic
 | **nothing is set up yet** | The program is installed, but not connected | `support-agent setup` |
 | **Claude Code is not installed**, or **The command 'claude' was not found** | The program works with Claude Code, but does not bring it | Install Claude Code, or use the extension in VS Code |
 | **saf.yaml is missing**, or **cannot be read** | Deleted, or a mistake while editing, often a wrong indent | `support-agent setup`. It writes the file again. Your last file stays next to it as `saf.yaml.before`. If the file is gone, you type the key again |
+| **saf.yaml holds a value that does not fit** | A mistake while editing. The message names the setting | Correct it, or `support-agent setup` |
+| **saf.yaml lacks a setting that the setup wrote** | Somebody deleted it. The number of the test account, for example, keeps real customers out | `support-agent setup` |
 | **policy.yaml** or **kill_switch.yaml is missing** | Deleted | `doctor --fix` writes the example again |
 | **… is no valid YAML** | A mistake while editing. The program does not overwrite your rules | Correct the file. Or delete it, then `doctor --fix` |
 | **The folder for Claude was changed** | Somebody edited its files | `doctor --fix` puts them back |

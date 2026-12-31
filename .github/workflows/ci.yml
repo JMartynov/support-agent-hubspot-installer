@@ -77,3 +77,8 @@ jobs:
       - name: Connect with an emulated HubSpot, with each fault once
         shell: bash
         run: uv run --frozen python -m pytest -q -m clean
+      # Here the program itself is not touched: the name leads to the emulator, and the system
+      # trusts its certificate.
+      - name: The same on an empty Ubuntu in Docker
+        if: matrix.system == 'ubuntu-latest'
+        run: uv run --frozen python -m pytest -q -m clean --system ubuntu

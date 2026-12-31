@@ -72,6 +72,7 @@ def certificate(name: str) -> ssl.SSLContext:
 FAULTS = {
     "limit_day": (429, {"policyName": "DAILY"}),
     "limit_short": (429, {"policyName": "TEN_SECONDLY_ROLLING"}),
+    "strange_refusal": (403, {"category": "FORBIDDEN"}),
     "hubspot_error": (500, {"status": "error"}),
 }
 hubspot = HubSpotEmulator("1000001", db_path=FOLDER / "hubspot.sqlite")

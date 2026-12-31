@@ -4,7 +4,8 @@ Connects a **test account** of HubSpot Service Hub with Claude. One line install
 computer, and a ready folder for Claude Code. Part of the [Support Agent Framework](https://github.com/JMartynov/support-agent-core).
 
 > **Status:** early. Tested on Windows 11 and Ubuntu 24.04 with an emulated HubSpot, and on Windows with one HubSpot account that is used only
-> for tests. **Not tested on macOS yet**, nor with an account that HubSpot itself names a test account. Real accounts are refused.
+> for tests. **Not tested on macOS yet**, nor with an account that HubSpot itself names a test account, nor with a key that
+> has exactly the listed rights. Real accounts are refused.
 
 ## What you can do with it
 
@@ -75,8 +76,9 @@ account or the text of a real ticket.
 ## Good to know
 
 - **Text of the tickets goes to Claude,** a service of Anthropic. Use made-up tickets until the responsible person has agreed.
-- **The key could change tickets.** HubSpot wants this right for writing notes. The agent has no tool for it, and a key that can write to
-  customers is refused.
+- **The key could change tickets.** HubSpot wants this right for writing notes. The agent has no tool for it.
+- **A key that can answer customers in conversations is refused.** The program cannot see other rights that you tick in addition, so tick only
+  the listed ones.
 - The key lies in the password store of your computer. Other programs that you start could read it there.
 - HubSpot ends a test account after 90 days without use.
 

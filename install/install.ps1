@@ -186,6 +186,6 @@ Invoke-Step 'packages' 'All packages are installed and fit together' $offline $h
 Invoke-Step 'start' 'The program starts' 'Send the log to the person who gave you this package.' $havePackages $makeStart $haveStart
 Test-Run $uv @('cache', 'clean', '--quiet') | Out-Null
 Write-Host "`nInstalled: $start"
-if ($NoSetup) { Write-Host "Next: & `"$start`" setup"; exit 0 }
-& $start setup
+if ($NoSetup) { Write-Host "Next: & `"$start`" setup --helpdesk @HELPDESK@"; exit 0 }
+& $start setup --helpdesk @HELPDESK@
 exit $LASTEXITCODE

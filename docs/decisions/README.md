@@ -28,9 +28,10 @@ coding agents.** Whoever wants something else asks the owner first and does not 
 | [D-201](D-201.md) | The account is checked before the first ticket is read, and only a test account is accepted. | accepted |
 | [D-202](D-202.md) | Live tests run only on the maintainer's test account and delete only what they made. | accepted |
 | [D-203](D-203.md) | Keys for live tests come from a local .env file that git ignores. They are never shown, logged or given to Claude. | accepted |
-| [D-204](D-204.md) | The person makes the key in HubSpot; the program opens the page, lists the rights and proves that the key can do no more. | accepted |
+| [D-204](D-204.md) | The person makes the key in HubSpot; the program opens the page, lists the rights and proves that the key can do no more. | replaced |
 | [D-205](D-205.md) | The first version supports only a service key. | accepted |
 | [D-206](D-206.md) | The key may have the right to change tickets, because HubSpot wants it for notes; the setup says so. | proposed |
+| [D-207](D-207.md) | The person makes the key in HubSpot; the program opens the page, lists the rights, and refuses a key that can answer in conversations. | proposed |
 
 *Accepted* means in force. *Proposed* means that the code follows it, but the maintainer has not confirmed it yet.
 Numbers below 100 are the same in both installer repositories.

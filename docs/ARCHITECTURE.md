@@ -39,11 +39,11 @@ part that we install there: what is a plugin for osTicket is a **key with chosen
 
 1. One line starts the script. It looks at everything it needs and shows one list. Then it installs into one folder.
 2. The setup asks whether Claude shall guide.
-3. It opens the page for keys in HubSpot and lists the rights to choose. The person makes the key and types it into a hidden field (D-204).
+3. It opens the page for keys in HubSpot and lists the rights to choose. The person makes the key and types it into a hidden field (D-207).
 4. **It asks HubSpot for the account that belongs to the key.** Anything but a test account stops here (D-201).
-5. It tries each right: those that are needed are there, and sending to customers is refused. For writing and sending it uses two requests that
-   HubSpot can never carry out: a note with an unknown property, and an empty message in a conversation that does not exist. Refused with 403 means
-   "no right"; any other refusal means that the key has it.
+5. It tries each right: those that are needed are there, and answering in conversations is refused. For writing and sending it uses two requests that
+   HubSpot can never carry out: a note with an unknown property, and an empty message in a conversation that does not exist. Refused with 403 and
+   `MISSING_SCOPES` means "no right"; 400 or 404 means that the key has it. Any other answer is reported as unknown, never as good.
 6. The person chooses test tickets. The agent can open only these.
 7. It reads the statuses and proposes in which of them you wait for the customer. The person confirms.
 8. It starts the MCP server as Claude does and reads one ticket. Only then it says "Ready".
@@ -57,7 +57,7 @@ A step has three parts: **condition**, **work**, **result** (D-009). The buildin
 | Program | System, space, internet, unchanged package | It starts and shows its help |
 | Key | It has the form of a key | HubSpot knows it and names the account |
 | Account | It is a test account | The number is written into the settings, and the connector accepts no other |
-| Rights | The account was accepted | Each needed right answers; sending is refused |
+| Rights | The account was accepted | Each needed right answers; a key that can answer in conversations is refused |
 | Settings | All answers are there | Read back and equal |
 | Claude | Settings and key are stored | A ticket was read through the MCP server |
 
@@ -127,4 +127,6 @@ the name leads to the emulator, and the system trusts its certificate.
 | --- | --- |
 | Whether a key can write notes without the right to change tickets (D-206) | A trial with a key made for it |
 | Which kind HubSpot names for a configurable test account | A trial; until then it is refused if it is not in the list |
+| Whether exactly the listed rights are enough; the live test used a key with more | The same trial |
+| Other rights that can reach customers are not tried (D-207) | HubSpot would have to name the rights of a key |
 | macOS, and a real `DEVELOPER_TEST` account | The first run of the pipeline; somebody with such an account |

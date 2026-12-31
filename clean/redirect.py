@@ -13,7 +13,8 @@ import anyio
 
 FOLDER = Path(__file__).with_name("hubspot-folder.txt").read_text(encoding="utf-8").strip()
 HOST = "api.hubapi.com"
-os.environ["SSL_CERT_FILE"] = str(Path(FOLDER) / "trusted.pem")
+if not (Path(FOLDER) / "system-store").exists():  # a test wants the store of this computer
+    os.environ["SSL_CERT_FILE"] = str(Path(FOLDER) / "trusted.pem")
 connect, connect_async = socket.create_connection, anyio.connect_tcp
 
 

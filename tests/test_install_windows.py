@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from place import Done
+from place import HERE, Done
 from world import fails, problems, works
 
 pytestmark = [
@@ -130,3 +130,25 @@ def test_the_log_has_each_step(home: Path) -> None:
 
     for word in ("problem: package", "stopped: python", "step packages done"):
         assert word in log
+
+
+@pytest.mark.parametrize("first", ["hubspot", "osticket"])
+def test_two_helpdesks_in_one_folder(package: Path, tmp_path: Path, first: str) -> None:
+    """Needs the built package of the other installer next to this repository."""
+    others = HERE.parents[1] / "support-agent-osticket-installer/dist"
+    other = next((f.parent for f in others.glob("support-agent-osticket-*/SHA256SUMS")), None)
+    if other is None:
+        pytest.skip("the package for osTicket is not built")
+    env = {"SUPPORT_AGENT_HOME": str(tmp_path / "home")}
+    program = [str(tmp_path / "home" / "support-agent.cmd")]
+    packages = {"hubspot": package, "osticket": other}
+
+    for name in sorted(packages, key=lambda name: name != first):
+        script = str(packages[name] / "install.ps1")
+        shell = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script]
+        assert f"setup --helpdesk {name}" in works(start([*shell, "-NoSetup"], env))
+
+    assert "Installed: hubspot, osticket" in fails(start([*program, "doctor"], env))
+    for name in packages:
+        text = fails(start([*program, "doctor", "--helpdesk", name], env))
+        assert f"setup --helpdesk {name}" in text

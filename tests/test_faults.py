@@ -89,6 +89,7 @@ FAULTS = {
     "limit_day": ("no more requests today", "Try again tomorrow"),
     "limit_short": ("too many requests in ten seconds", "Wait a minute"),
     "hubspot_error": ("reports an internal error", "status.hubspot.com"),
+    "strange_refusal": ("a reason that this program does not know: 403", "report it"),
     "unexpected_answer": ("does not come from HubSpot", "Ask your IT"),
     "timeout": ("took too long to answer", "Try again in a minute"),
     "certificate": ("is not trusted by this computer", "Never switch the check off"),
@@ -137,12 +138,48 @@ def test_a_key_of_another_account_is_not_used(world: World) -> None:
 
 
 def test_the_authority_of_the_company_solves_it(world: World) -> None:
+    """With the certificates of the operating system, as for a real person."""
+    world.place.write("hubspot/system-store", "")
     world.hubspot(fault="certificate")
-
-    text = works(world.place.run("doctor --fix", world.place.path("hubspot/company.pem")))
+    try:
+        text = works(world.place.run("doctor --fix", world.place.path("hubspot/company.pem")))
+    finally:
+        world.place.delete("hubspot/system-store")
 
     assert "Everything works" in text or "Repaired." in text
     assert "company.pem" in world.place.read(CONFIG)
+
+
+def test_a_refused_key_is_not_stored(world: World) -> None:
+    keys = f"{Place.OFFICE}/settings/keys.json"
+    world.hubspot(key=OTHER_KEY, rights=[*RIGHTS, "conversations.write"])
+
+    text = fails(world.place.run("doctor --fix", "y", OTHER_KEY, "n"))
+
+    assert is_named(problems(text), "can write to customers", "Take the right")
+    assert KEY in world.place.read(keys) and OTHER_KEY not in world.place.read(keys)
+
+
+def test_a_wrong_setting(world: World) -> None:
+    settings = world.place.read(CONFIG)
+    world.place.write(CONFIG, settings.replace("    token_env:", "    tiemout: 1\n    token_env:"))
+
+    found = problems(fails(world.place.run("doctor")))
+
+    assert is_named(found, "holds a value that does not fit: tiemout", "run the setup")
+    works(world.setup(*TYPED[:3]))
+    works(world.place.run("doctor"))
+
+
+def test_the_binding_to_the_test_account_was_deleted(world: World) -> None:
+    settings = world.place.read(CONFIG)
+    world.place.write(CONFIG, settings.replace("    test_account_id: '1000001'\n", ""))
+
+    found = problems(fails(world.place.run("doctor")))
+
+    assert is_named(found, "lacks a setting that the setup wrote: test_account_id", "setup")
+    works(world.setup("y", "1"))  # "settings_lost"
+    assert "test_account_id" in world.place.read(CONFIG)
 
 
 def test_a_replaced_key_is_asked_again(world: World) -> None:
