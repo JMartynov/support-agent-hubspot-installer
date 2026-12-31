@@ -22,14 +22,14 @@ coding agents.** Whoever wants something else asks the owner first and does not 
 | [D-015](D-015.md) | Everything that an installer makes can be taken back, except notes in tickets. | accepted |
 | [D-016](D-016.md) | Replies to customers and changes of tickets stay off. | accepted |
 | [D-017](D-017.md) | Automatic runs with a real Claude use only a subscription, never a paid key. | accepted |
-| [D-018](D-018.md) | The package is built once, from fixed commits, and exactly this package is tested on all systems. | proposed |
-| [D-019](D-019.md) | The scripts are written in the shell of the system. There is no installer program. | proposed |
-| [D-020](D-020.md) | Claude Code comes first. A package for the Claude desktop app follows later. | proposed |
+| [D-018](D-018.md) | The package is built once, from fixed commits, and exactly this package is tested on all systems. | accepted |
+| [D-019](D-019.md) | The scripts are written in the shell of the system. There is no installer program. | accepted |
+| [D-020](D-020.md) | Claude Code comes first. A package for the Claude desktop app follows later. | accepted |
 | [D-201](D-201.md) | The account is checked before the first ticket is read, and only a test account is accepted. | accepted |
 | [D-202](D-202.md) | Live tests run only on the maintainer's test account and delete only what they made. | accepted |
 | [D-203](D-203.md) | Keys for live tests come from a local .env file that git ignores. They are never shown, logged or given to Claude. | accepted |
-| [D-204](D-204.md) | The person makes the key in HubSpot; the program opens the page, lists the rights and proves that the key can do no more. | proposed |
-| [D-205](D-205.md) | The first version supports only a service key. | proposed |
+| [D-204](D-204.md) | The person makes the key in HubSpot; the program opens the page, lists the rights and proves that the key can do no more. | accepted |
+| [D-205](D-205.md) | The first version supports only a service key. | accepted |
 
 *Accepted* means in force. *Proposed* means that the code follows it, but the maintainer has not confirmed it yet.
 Numbers below 100 are the same in both installer repositories.
