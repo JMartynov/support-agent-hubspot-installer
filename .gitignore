@@ -1,0 +1,11 @@
+# keys for live tests, never in the repository (D-203)
+.env
+.env.*
+/dist/
+/.demo/
+*.log
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
