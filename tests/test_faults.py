@@ -310,4 +310,4 @@ def test_the_doctor_says_that_no_ticket_was_chosen(world: World) -> None:
     text = works(world.place.run("doctor"))  # no_test_ticket
 
     assert problems(text) == {}
-    assert "  !   " in text and "setup" in text.split("ticket")[-1]
+    assert "  !   No test ticket is chosen" in text
