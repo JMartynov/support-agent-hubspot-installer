@@ -6,10 +6,9 @@ Connects a **test account** of HubSpot Service Hub with Claude. One line install
 (the program that gives Claude its tools) on your computer, and a ready folder for Claude Code. Part of the
 [Support Agent Framework](https://github.com/JMartynov/support-agent-core).
 
-> **Status:** early. Tested on Windows 11 and Ubuntu 24.04 with an emulated HubSpot, and on Windows with one HubSpot account that is used
-> only
-> for tests. **Not tested on macOS yet**, nor with an account that HubSpot itself names a test account, nor with a key that
-> has exactly the listed rights. Real accounts are refused.
+> **Status:** early. Tested on Windows 11 and Ubuntu 24.04 with an emulated HubSpot, and on Windows with one HubSpot account that is
+> used only for tests. On macOS only the installation was tested, on GitHub's computers. **Not tested:** the whole way on a Mac, an
+> account that HubSpot itself names a test account, and a key that has exactly the listed rights. Real accounts are refused.
 
 ## Which problem do you have?
 
