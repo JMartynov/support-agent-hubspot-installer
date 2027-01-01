@@ -1,19 +1,25 @@
 # support-agent-hubspot-installer
 
-Connects a **test account** of HubSpot Service Hub with Claude. One line installs everything: the access to HubSpot, the MCP server on your
-computer, and a ready folder for Claude Code. Part of the [Support Agent Framework](https://github.com/JMartynov/support-agent-core).
+[![tests](https://github.com/JMartynov/support-agent-hubspot-installer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JMartynov/support-agent-hubspot-installer/actions/workflows/ci.yml) [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Python 3.11 or later to build](https://img.shields.io/badge/Python%20to%20build-3.11%2B-3776ab)](docs/installation.md#what-you-need)
 
-> **Status:** early. Tested on Windows 11 and Ubuntu 24.04 with an emulated HubSpot, and on Windows with one HubSpot account that is used only
+Connects a **test account** of HubSpot Service Hub with Claude. One line installs everything: the access to HubSpot, the MCP server
+(the program that gives Claude its tools) on your computer, and a ready folder for Claude Code. Part of the
+[Support Agent Framework](https://github.com/JMartynov/support-agent-core).
+
+> **Status:** early. Tested on Windows 11 and Ubuntu 24.04 with an emulated HubSpot, and on Windows with one HubSpot account that is used
+> only
 > for tests. **Not tested on macOS yet**, nor with an account that HubSpot itself names a test account, nor with a key that
 > has exactly the listed rights. Real accounts are refused.
 
-## What you can do with it
+## Which problem do you have?
 
-| You want to | Say to Claude | What happens |
+| Problem | What to do | What happens |
 | --- | --- | --- |
-| Understand a new ticket quickly | `Triage ticket 1` | Claude reads it, says what it is about, what is missing and what to do next |
-| Prepare a reply | `Draft a reply that asks for the missing data` | You get a text. **You** copy and send it |
-| Hand a case over | `Write a note for the second level` | An internal note with the facts, after you have said yes |
+| "I want to understand a new ticket quickly" | Say to Claude: `Triage ticket 1` | Claude reads it, says what it is about, what is missing and what to do next |
+| "Writing replies takes long" | `Draft a reply that asks for the missing data` | You get a text. **You** copy and send it |
+| "The second level asks for the same facts again" | `Write a note for the second level` | An internal note with the facts, after you have said yes |
+| "I only want to see it first" | [`python demo.py`](docs/quick-start.md#without-a-helpdesk-the-demo) | The whole way on made-up data |
+| "An AI must not do harm" | [What protects you](docs/ARCHITECTURE.md#claude-and-secrets) | See the next line |
 
 **What it never does:** write to a customer, change a ticket, or open a ticket that you did not choose for the test.
 
@@ -23,37 +29,36 @@ computer, and a ready folder for Claude Code. Part of the [Support Agent Framewo
 - There the right to make a key: super admin, or the right *Developer tools access*
 - A computer with Windows 10 or later, Ubuntu or macOS, and about 600 MB of space
 - For the work with Claude: [Claude Code](https://code.claude.com/docs/en/setup) 2.1.295 or later and an account
+- To build the package: Git, Python 3.11 or later, and [uv](https://docs.astral.sh/uv/)
 
-## Install
+Versions, rights and how to check each point: [docs/installation.md](docs/installation.md).
 
-> **There is no public download yet.** Until the first release the package has to be [built](#for-developers); it is then in `dist/`. The
-> scripts in `install/` do not work without it.
+## Quick start
 
-**1.** Unpack the package, open a terminal in its folder and run one line. Nothing else has to be installed before.
+**1.** Build the package. There is no public download yet.
 
-| System | Line |
-| --- | --- |
-| Windows | `powershell -ExecutionPolicy Bypass -File install.ps1` |
-| Ubuntu, macOS | `sh install.sh` |
+```bash
+git clone https://github.com/JMartynov/support-agent-hubspot-installer.git
+cd support-agent-hubspot-installer
+python build.py
+cd dist/support-agent-hubspot-0.1.0
+```
 
-Only want to look? Add `-Check` on Windows or `--check` elsewhere: it lists what is missing and installs nothing.
+**2.** Run one line. It looks first and says what is missing.
 
-**2.** Answer the questions.
+| System | Line | Only look |
+| --- | --- | --- |
+| Windows | `powershell -ExecutionPolicy Bypass -File install.ps1` | add `-Check` |
+| Ubuntu, macOS | `sh install.sh` | add `--check` |
 
-| Question | What to answer |
-| --- | --- |
-| Shall Claude guide you? | As you like. Both ways lead to the same result, and Claude never sees the key |
-| Open HubSpot in your browser? | Yes. Make a service key there and tick exactly the rights that are listed |
-| Key | Paste it. It is not shown. The program asks HubSpot first whether this is a test account |
-| Which tickets are for the test? | One or two made-up tickets. Claude can open only these |
-| In which statuses do you wait for the customer? | Enter, if the proposal is right |
+**3.** Answer the questions: [what to answer](docs/quick-start.md#3-answer-the-questions). At the end you read "Ready".
 
-**3.** At the end you read "Ready". Start Claude with `support-agent start`, or open the folder `support-agent/hubspot/workspace` in
-your IDE. Then type `Triage ticket` and its number.
+**4.** Start Claude with `support-agent start`, or open the folder `support-agent/hubspot/workspace` in your IDE. Then type
+`Triage ticket` and its number.
 
-## Commands for later
+## Most used commands
 
-`support-agent` is in the folder `support-agent` of your user folder, so type for example `~/support-agent/support-agent doctor`, or on Windows
+`support-agent` is in the folder `support-agent` of your user folder. Type `~/support-agent/support-agent doctor`, or on Windows
 `& "$HOME\support-agent\support-agent.cmd" doctor`.
 
 | Command | What it does |
@@ -62,43 +67,55 @@ your IDE. Then type `Triage ticket` and its number.
 | `support-agent doctor --fix` | Finds problems, repairs what is safe, and says what you have to do for the rest |
 | `support-agent setup` | Other tickets or another key. Your rules stay |
 | `support-agent log` | Shows what happened, without keys, account number and ticket text |
-| `support-agent undo` | Removes key, settings and records from this computer. The program stays until you delete the folder `support-agent` |
+| `support-agent undo` | Removes key, settings and records from this computer. [What is left to do](docs/installation.md#update-go-back-remove) |
 
-After `undo`, delete the key in HubSpot, too: *Development > Keys > Service keys*. Notes in tickets stay.
+All commands and options: [docs/cli.md](docs/cli.md).
 
 ## Something does not work?
 
-**[All errors, what they mean and how to solve them](docs/ERRORS.md).** The short way: `support-agent doctor --fix`.
+The short way: `support-agent doctor --fix`.
 
-Not in the list? [Report it](https://github.com/JMartynov/support-agent-hubspot-installer/issues/new/choose). Never send a key, the number of your
-account or the text of a real ticket.
+| You see | Do this |
+| --- | --- |
+| "Files of this package are damaged or were changed" | Start the script in `dist/`, not the one in `install/` |
+| "… cannot be reached" | Behind a company proxy set `HTTPS_PROXY` |
+| "This key belongs to a real account" | Choose the test account at the top of HubSpot and make the key there |
+| "The key lacks these rights: …" | Open the key in HubSpot, choose *Edit* and tick them |
+| Claude may not open a ticket | It is not one of your test tickets: `support-agent setup` |
 
-## Good to know
+More: [troubleshooting](docs/troubleshooting.md), [all messages](docs/ERRORS.md). Not there?
+[Report it](https://github.com/JMartynov/support-agent-hubspot-installer/issues/new/choose), without keys, account number and text of real
+tickets.
 
-- **Text of the tickets goes to Claude,** a service of Anthropic. Use made-up tickets until the responsible person has agreed.
-- **The key could change tickets.** HubSpot wants this right for writing notes. The agent has no tool for it.
-- **A key that can answer customers in conversations is refused.** The program cannot see other rights that you tick in addition, so tick only
-  the listed ones.
-- The key lies in the password store of your computer. Other programs that you start could read it there.
-- HubSpot ends a test account after 90 days without use.
-
-## For developers
-
-```sh
-python build.py                                  # builds the package into dist/ (needs git and uv)
-python -m pytest                                 # package, decisions, completeness: a second
-python -m pytest -m installer                    # installs on this computer into a temporary folder
-python -m pytest -m clean                        # emulated HubSpot, with each fault once
-python -m pytest -m clean --system ubuntu        # the same on an empty Ubuntu in Docker
-python demo.py                                   # shows the whole way, step by step
-```
+## Documentation
 
 | Document | For what |
 | --- | --- |
-| [Architecture](docs/ARCHITECTURE.md) | Parts, steps, checks, tests, open points |
-| [Decisions](docs/decisions/README.md) | What was chosen, what was refused and why. They bind everybody |
-| [Rules](AGENTS.md) | For people and coding agents, with five skills |
-| [Text in the package](install/README.md) | The short guide that users get |
+| [Installation](docs/installation.md), [quick start](docs/quick-start.md) | What you need, every step with a check, update and removal |
+| [Commands](docs/cli.md), [configuration](docs/configuration.md) | Every option, file and variable; also build, tests and demo for developers |
+| [Troubleshooting](docs/troubleshooting.md), [messages](docs/ERRORS.md) | From what you see to the solution |
+| [Architecture](docs/ARCHITECTURE.md), [why it is built this way](docs/best-practices.md), [decisions](docs/decisions/README.md) | Parts, reasons, what was refused. The decisions bind everybody |
+| [Rules](AGENTS.md), [text in the package](install/README.md) | For people and coding agents who change something |
+
+The index with every page: [docs/README.md](docs/README.md).
+
+## Related repositories
+
+- [support-agent-core](https://github.com/JMartynov/support-agent-core): core and setup program
+- [saf-adapter-hs](https://github.com/JMartynov/saf-adapter-hs): talks to HubSpot
+- [support-agent-hubspot-template](https://github.com/JMartynov/support-agent-hubspot-template): starting point for an own setup
+- [support-agent-osticket-installer](https://github.com/JMartynov/support-agent-osticket-installer): the same for osTicket
+
+## Security and privacy
+
+- **Text of the tickets goes to Claude,** a service of Anthropic. Use made-up tickets until the responsible person has agreed.
+- The key lies in the password store of your computer. Claude never sees it, but other programs that you start could read it there.
+- **The key could change tickets.** HubSpot wants this right for writing notes. The agent has no tool for it.
+- **A key that can answer customers in conversations is refused.** The program cannot see other rights that you tick in addition, so tick
+  only
+  the listed ones.
+- HubSpot ends a test account after 90 days without use.
+- Found a security problem? [SECURITY.md](SECURITY.md).
 
 ## Disclaimer
 

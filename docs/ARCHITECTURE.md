@@ -48,6 +48,46 @@ part that we install there: what is a plugin for osTicket is a **key with chosen
 7. It reads the statuses and proposes in which of them you wait for the customer. The person confirms.
 8. It starts the MCP server as Claude does and reads one ticket. Only then it says "Ready".
 
+## The way of one ticket
+
+After the setup, this happens when somebody types `Triage ticket 104`:
+
+```mermaid
+sequenceDiagram
+  actor P as Person
+  participant C as Claude Code
+  participant S as MCP server<br>on this computer
+  participant H as HubSpot<br>test account
+  P->>C: Triage ticket 104
+  C->>S: read_ticket
+  S->>S: Is 104 a test ticket?
+  S->>H: HTTPS, with the key
+  H-->>S: ticket and messages
+  S->>S: apply policy.yaml, write a record
+  S-->>C: the ticket
+  C-->>P: what it is about, what is missing
+  C->>P: May I write this note?
+  P-->>C: yes
+  C->>S: write the note
+  S->>H: one internal note
+```
+
+1. `support-agent start` opens Claude Code in the folder `workspace`. Its file `.mcp.json` names the **MCP server**, the program that gives Claude
+   its tools. Claude Code starts it with `support-agent serve`.
+2. Only this process takes the key from the password store. It is not in a file of `workspace`, and Claude cannot ask for it.
+3. The server refuses each ticket that is not in `test_ticket_allowlist`.
+4. The connector, [saf-adapter-hs](https://github.com/JMartynov/saf-adapter-hs/blob/main/docs/how-it-works.md), checks that the key belongs to the
+   account in `saf.yaml`, and calls HubSpot.
+5. Reading, searching tickets and searching articles happen without a question. Before every other tool, such as the one for a note, Claude Code
+   asks the person.
+6. Each step leaves a record in `data/saf_mcp.sqlite` on this computer. What is in it:
+   [stored data](https://github.com/JMartynov/support-agent-core/blob/main/docs/stored-data.md).
+
+Inside the core: [how it works](https://github.com/JMartynov/support-agent-core/blob/main/docs/how-it-works.md). The setup program is in
+[`packages/setup`](https://github.com/JMartynov/support-agent-core/tree/main/packages/setup/src/saf_setup): `cli.py` (commands), `doctor.py`
+(checks), `steps.py` (condition, work, result), `keys.py` (password store), `workspace.py` (the folder for Claude), `guard.py` (which tools
+Claude may use).
+
 ## Each step
 
 A step has three parts: **condition**, **work**, **result** (D-009). The building blocks exist in `saf_setup/steps.py`.
@@ -81,7 +121,6 @@ Checked on 2026-12-31 in HubSpot's documentation, and with three keys of one acc
 
 The complete list for users is in [ERRORS.md](ERRORS.md).
 
-
 | Problem | Next step for the person |
 | --- | --- |
 | Wrong or deleted key | Copy it again or make a new one |
@@ -104,6 +143,18 @@ Before each tool, Claude Code asks a program of the setup, which lets only the s
 another tool of Claude, also not through one that a later version brings (`test_with_claude.py`).
 
 For live tests a `.env` file with the maintainer's keys may lie in this folder. Git ignores it, and no program prints it (D-203).
+
+## Where things are
+
+| What | Where |
+| --- | --- |
+| Program | `~/support-agent/app` |
+| Settings, rules, log, records | `~/support-agent/hubspot` |
+| Key | The password store of the computer. Without one: `hubspot/settings/keys.json`, which only the user can read |
+| Folder to open in Claude or an IDE | `~/support-agent/hubspot/workspace` |
+| In HubSpot | The key, until somebody deletes it, and the notes in the tickets |
+
+`support-agent undo` takes everything back on this computer. Each single file: [configuration.md](configuration.md#files-on-your-computer).
 
 ## Tests
 
@@ -132,4 +183,4 @@ the name leads to the emulator, and the system trusts its certificate.
 | Which kind HubSpot names for a configurable test account | A trial; until then it is refused if it is not in the list |
 | Whether exactly the listed rights are enough; the live test used a key with more | The same trial |
 | Other rights that can reach customers are not tried (D-207) | HubSpot would have to name the rights of a key |
-| macOS, and a real `DEVELOPER_TEST` account | The first run of the pipeline; somebody with such an account |
+| macOS, and a real `DEVELOPER_TEST` account | The first run of the installation on GitHub; somebody with such an account |
