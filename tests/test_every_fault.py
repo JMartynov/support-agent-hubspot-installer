@@ -100,3 +100,12 @@ def test_each_problem_is_explained_in_the_guide(package: Path) -> None:
     assert len(reports) > 28
     unknown = [text for text in reports if not is_explained(text)]
     assert not unknown, "\n".join(unknown)
+
+
+def test_each_warning_is_caused(package: Path) -> None:
+    """Warnings count as well: a wrong one frightens people, a missing one harms them."""
+    program = program_files(package, r"saf_setup/\w+\.py|saf_adapter_hs/setup\.py")
+    codes = set(re.findall(r'"warning",\s*"(\w+)"', program))
+
+    assert len(codes) > 2
+    assert [code for code in sorted(codes) if code not in TESTS] == []
