@@ -95,13 +95,14 @@ changing a ticket. The setup shows this as a warning (**The key could change tic
 | You see | Why | What helps |
 | --- | --- | --- |
 | **nothing is set up yet** | The program is installed, but not connected | `support-agent setup` |
+| **Claude Code is too old to keep to the support tools, or does not tell its version** | Before version 2.1.295, Claude Code goes on with a tool even if the check before it cannot run | Look with `claude --version`, then `claude update`. In VS Code, update the extension as well: the program cannot see its version |
 | **Claude Code is not installed**, or **The command 'claude' was not found** | The program works with Claude Code, but does not bring it | Install Claude Code, or use the extension in VS Code |
 | **saf.yaml is missing**, or **cannot be read** | Deleted, or a mistake while editing, often a wrong indent | `support-agent setup`. It writes the file again. Your last file stays next to it as `saf.yaml.before`. If the file is gone, you type the key again |
 | **saf.yaml holds a value that does not fit** | A mistake while editing. The message names the setting | Correct it, or `support-agent setup` |
 | **saf.yaml lacks a setting that the setup wrote** | Somebody deleted it. The number of the test account, for example, keeps real customers out | `support-agent setup` |
 | **policy.yaml** or **kill_switch.yaml is missing** | Deleted | `doctor --fix` writes the example again |
 | **… is no valid YAML** | A mistake while editing. The program does not overwrite your rules | Correct the file. Or delete it, then `doctor --fix` |
-| **The folder for Claude was changed** | Somebody edited its files | `doctor --fix` puts them back |
+| **The folder for Claude was changed** | Somebody edited its files, or an older version of this program made them | `doctor --fix` puts them back |
 | **the key … is missing in the password store** | It was deleted, or you are another user | `doctor --fix` |
 | **No test ticket is chosen** | Claude can open none | `support-agent setup` |
 | **The test ticket cannot be opened** | It was deleted in HubSpot, or merged with another one | `support-agent setup`, and choose another |

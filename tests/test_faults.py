@@ -11,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from place import Here, Place
+from place import Here, Place, Ubuntu
 from world import GOOD, KEY, OTHER_KEY, RIGHTS, TYPED, World, fails, problems, works
 
 pytestmark = pytest.mark.clean
@@ -290,6 +290,17 @@ def test_claude_is_not_installed(world: World) -> None:
 
     assert "Claude Code is not installed" in text and "https://code.claude.com" in text
     assert GOOD["portal"] not in text
+
+
+def test_an_old_claude(world: World) -> None:
+    """claude_too_old"""
+    if not isinstance(world.place, Ubuntu):
+        pytest.skip("this computer may have Claude Code")
+    world.place.write("old/claude", "#!/bin/sh\necho 2.1.294\n")
+
+    for command in ("doctor", "start"):
+        text = fails(world.place.run_with("old", command))
+        assert "too old to keep to the support tools" in text and "claude update" in text
 
 
 def test_the_doctor_warns_but_ends_well(world: World) -> None:
