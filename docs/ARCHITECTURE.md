@@ -100,6 +100,9 @@ Each of them gets a test that causes it (D-011).
 As for osTicket: Claude gets three tools during the setup, sees states and codes, and never a key, an address or the text of a ticket (D-006).
 The key goes into the password store (D-007).
 
+Before each tool, Claude Code asks a program of the setup, which lets only the support tools run. So ticket text cannot leave through
+another tool of Claude, also not through one that a later version brings (`test_with_claude.py`).
+
 For live tests a `.env` file with the maintainer's keys may lie in this folder. Git ignores it, and no program prints it (D-203).
 
 ## Tests
