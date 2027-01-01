@@ -43,4 +43,15 @@ All messages, why they appear and what helps: [ERRORS.md](ERRORS.md).
 
 - Text of the tickets goes to Claude, a service of Anthropic. Use made-up tickets until the responsible person has agreed.
 - The key is in the password store of your computer. Other programs that you start could read it there.
-- The software has the licence MIT and comes without any warranty.
+
+## Disclaimer
+
+This software is given away free of charge, as is and without warranty. The licence MIT applies, see [LICENSE](LICENSE); this text does not limit
+the rights that it grants. No support, updates or availability are promised.
+
+The software uses AI. Results can be wrong, incomplete or unsafe and need review by a person before use. It is not designed
+for emergencies or for medical, legal, financial or other high-risk decisions. You choose which data goes to an AI provider.
+You are responsible for data protection, your accounts and the terms of the connected services.
+
+This is an independent project, neither affiliated with nor endorsed by the owners of the named products. Product names belong to
+their owners and only say what the software works with.
