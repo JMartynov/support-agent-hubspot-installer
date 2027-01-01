@@ -22,7 +22,7 @@ computer, and a ready folder for Claude Code. Part of the [Support Agent Framewo
 - A HubSpot **test account**. HubSpot describes how to make one under *Development > Testing > Test accounts*
 - There the right to make a key: super admin, or the right *Developer tools access*
 - A computer with Windows 10 or later, Ubuntu or macOS, and about 600 MB of space
-- For the work with Claude: [Claude Code](https://code.claude.com/docs/en/setup) and an account
+- For the work with Claude: [Claude Code](https://code.claude.com/docs/en/setup) 2.1.295 or later and an account
 
 ## Install
 

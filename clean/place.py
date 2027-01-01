@@ -327,6 +327,11 @@ class Ubuntu(Place):
         script = f'"{self.HOME}/support-agent" {words}'
         return self._sh(script, typed="".join(f"{line}\n" for line in typed))
 
+    def run_with(self, folder: str, words: str) -> Done:
+        """``run``, but the programs in this folder are found first."""
+        script = f'chmod 755 "$1"/* && PATH="$PWD/$1:$PATH" "{self.HOME}/support-agent" {words}'
+        return self._sh(script, folder)
+
     def read(self, name: str) -> str:
         return self._must('cat "$1"', name)
 

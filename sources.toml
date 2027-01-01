@@ -4,7 +4,7 @@ python = "3.13"
 helpdesk = "hubspot"
 
 [projects]
-support-agent-core = "cd622eb1d123d2e54c1a644df8dcaf43691e09a4"
+support-agent-core = "796d79fa55880415c7ac24794aa658fb68e19fdb"
 saf-adapter-hs = "d5d2a638ab9d3ca1a2c8b1c1aadd912163390691"
 
 [uv]
