@@ -183,4 +183,4 @@ the name leads to the emulator, and the system trusts its certificate.
 | Which kind HubSpot names for a configurable test account | A trial; until then it is refused if it is not in the list |
 | Whether exactly the listed rights are enough; the live test used a key with more | The same trial |
 | Other rights that can reach customers are not tried (D-207) | HubSpot would have to name the rights of a key |
-| macOS, and a real `DEVELOPER_TEST` account | The first run of the installation on GitHub; somebody with such an account |
+| The whole way on a Mac (the installation passes on GitHub), and a real `DEVELOPER_TEST` account | Somebody with a Mac; somebody with such an account |
