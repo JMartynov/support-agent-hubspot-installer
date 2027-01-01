@@ -13,7 +13,7 @@ Use it only for a test. The program refuses an account with real customers.
 | --- | --- | --- | --- | --- |
 | Windows, or Linux, or macOS | 64-bit Windows 10 or later. Linux for x86_64 or ARM64 with glibc, such as Ubuntu | The program runs here | `winver`, or `uname -sm` | |
 | Space | 600 MB | Python and its packages | The installer looks | |
-| Internet | | `github.com`, `pypi.org` and `files.pythonhosted.org` are needed once; `api.hubapi.com` always | The installer looks | |
+| Internet | | `github.com`, `pypi.org` and `files.pythonhosted.org` are needed once; `api.hubapi.com` always | The installer looks at the first three, the setup at HubSpot | |
 | Claude Code | 2.1.295 or later | Claude works with the tickets in it | `claude --version` | [Claude Code](https://code.claude.com/docs/en/setup) |
 
 **You do not need** Python, an administrator account on your computer, or Docker: the installer brings its own Python 3.13 and the program
@@ -182,7 +182,9 @@ stay.
 Then, in this order:
 
 1. In HubSpot: *Development > Keys > Service keys*, open the key and delete it. Until then it still works.
-2. On your computer, delete the folder `support-agent` in your user folder. That removes the program with its Python.
+2. On your computer, delete the folder `support-agent` in your user folder. That removes the program with its Python. **Is osTicket
+   connected too?** It uses the same folder: first run `support-agent undo --helpdesk osticket` and remove the plugin on its server,
+   or keep the folder.
 
 **What stays:** the notes in the tickets, the folder where you unpacked the package, and Claude Code. The installer does not add itself to
 the search path.

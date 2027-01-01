@@ -123,9 +123,9 @@ It says what is left to do in HubSpot. Everything about it: [removal](installati
 python demo.py
 ```
 
-The demo needs the built package, but no Docker and no HubSpot account. An emulator on your computer plays HubSpot. It shows the whole way
-in
-7 steps: install, connect, refuse, repair, remove. Everything lies in the folder `.demo`. If you stop in the middle:
+On Ubuntu and macOS the command is often `python3`. The demo needs the built package and the internet, and its step 6 needs Claude Code
+with an account; no Docker and no HubSpot account. An emulator on your computer plays HubSpot. It shows the whole way
+in 7 steps: install, connect, refuse, repair, remove. Everything lies in the folder `.demo`. If you stop in the middle:
 `python demo.py --cleanup`.
 
 ## If something does not work

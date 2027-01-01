@@ -5,7 +5,7 @@ helpdesk = "hubspot"
 
 [projects]
 support-agent-core = "19a4f72c88bc715b23c61b14f782dae33c726dbc"
-saf-adapter-hs = "bb16b307f80e671ddeac5c27ba15848890bedffb"
+saf-adapter-hs = "5498f5dfe4253d67f9b1e28ecc564d4e7597be92"
 
 [uv]
 version = "0.14.0"
